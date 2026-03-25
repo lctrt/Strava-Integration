@@ -1,0 +1,23 @@
+services:
+  postgres_strava:
+    image: postgres:18.3-alpine3.23
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=strava
+  strava:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+    environment:
+      - SERVER_ADDR=:8081
+      - DB_HOST=postgres_strava
+      - DB_USER=postgres
+      - DB_PASSWORD=password
+      - DB_NAME=strava
+    depends_on:
+      - postgres_strava
+
